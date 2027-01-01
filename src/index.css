@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-ar: "Amiri", Georgia, serif;
+  --font-sans-ar: "Tajawal", system-ui, -apple-system, sans-serif;
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-calligraphy: "Aref Ruqaa", "Amiri", serif;
+
+  --color-obsidian: #071110;
+  --color-malachite: #0E1F1D;
+  --color-emerald-card: #122624;
+  --color-judi: #335350;
+  --color-judi-light: #446E6A;
+  --color-gold: #D8B56C;
+  --color-gold-bright: #F2DA9B;
+  --color-gold-dim: #9C7E42;
+  --color-ivory: #F4ECE0;
+  --color-sage: #9FB5B1;
+  --color-rose-velvet: #9B3A5E;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #071110;
+  --surface-malachite: #0E1F1D;
+  --surface-elevated: #142A27;
+  --brand-judi: #335350;
+  --gold-foil: #D8B56C;
+  --gold-luminous: #F2DA9B;
+  --ivory-silk: #F4ECE0;
+  --sage-muted: #9FB5B1;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans-ar);
+  background-color: var(--bg-obsidian);
+  color: var(--ivory-silk);
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(51, 83, 80, 0.24), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(216, 181, 108, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Native-like instant touch taps */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Safe-area helpers for notched phones (iPhone / Android gestures) */
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Dynamic fluid display typography */
+.fluid-hero-title {
+  font-size: clamp(1.95rem, 6.2vw, 3.75rem);
+  line-height: 1.2;
+}
+
+.fluid-section-title {
+  font-size: clamp(1.55rem, 4.4vw, 2.35rem);
+  line-height: 1.25;
+}
+
+/* Hide scrollbars cleanly for horizontal touch chip rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-editorial {
+  font-family: var(--font-serif-ar);
+}
+
+.font-latin {
+  font-family: var(--font-serif-en);
+  letter-spacing: 0.08em;
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+/* Luxury brushed gold text shimmer */
+.text-gold-foil {
+  background: linear-gradient(125deg, #c69f52 0%, #f5dfa3 45%, #d4ae60 72%, #f8e7b7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline golden atelier borders */
+.border-gold-hairline {
+  border: 1px solid rgba(216, 181, 108, 0.22);
+}
+
+.border-gold-bright {
+  border: 1px solid rgba(216, 181, 108, 0.5);
+}
+
+/* Velvet emerald glass panel */
+.glass-emerald {
+  background: linear-gradient(155deg, rgba(18, 38, 36, 0.86) 0%, rgba(9, 21, 19, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Subtle luxury marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 36s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Gold foil sheen on button hover */
+.btn-gold-luxury {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c49b4a 0%, #e7ca85 50%, #be9444 100%);
+  color: #071110;
+  transition: transform 180ms ease, box-shadow 250ms ease;
+}
+
+.btn-gold-luxury::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-luxury:hover::after {
+  transform: translateX(-120%);
+}
+
+.btn-gold-luxury:hover {
+  box-shadow: 0 10px 30px -8px rgba(216, 181, 108, 0.45);
+}
+
+.btn-gold-luxury:active {
+  transform: scale(0.98);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071110;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(51, 83, 80, 0.7);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 181, 108, 0.55);
+}
+
+/* Disable fixed background attachment on mobile Safari/Android for 60fps scrolling */
+@media (max-width: 1024px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #judi-printable-invoice,
+  #judi-printable-invoice * {
+    visibility: visible;
+  }
+  #judi-printable-invoice {
+    position: fixed;
+    inset: 0;
+    background: white !important;
+    color: #111 !important;
+    padding: 24px !important;
+  }
+}
